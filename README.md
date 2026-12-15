@@ -1,6 +1,10 @@
 # NexaDistrib International | Global Supply Chain Intelligence
 
-### $24.83M in Revenue. 84 Stockouts. One Connected Supply Chain Story.
+The case study reports $24.83M in revenue, 84 products out of stock and 156 running low. Start with the 84 unavailable products. Check purchase orders and inbound shipments before proposing new orders.
+
+[Global Supply Chain Performance & Optimization Analytics.pdf](./Global%20Supply%20Chain%20Performance%20%26%20Optimization%20Analytics.pdf) · [NexaDistrib.sql](./NexaDistrib.sql) · [Thumbnail dashboard.png](./Thumbnail%20dashboard.png) · [page 1.png](./page%201.png) · [page 2.png](./page%202.png) · [page 3.png](./page%203.png) · [page 4.png](./page%204.png)
+
+
 
 **SQL Server | Power BI Reporting | Supply Chain Analytics | Business Intelligence**
 
