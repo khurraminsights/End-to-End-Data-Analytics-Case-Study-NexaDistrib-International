@@ -1,6 +1,6 @@
 # NexaDistrib International | Global Supply Chain Intelligence
 
-The case study reports $24.83M in revenue, 84 products out of stock and 156 running low. Start with the 84 unavailable products. Check purchase orders and inbound shipments before proposing new orders.
+A fictional distribution case study exploring supplier reliability, order fulfillment, revenue and stock availability. The published CSVs allow direct checks of delivered sales, purchase-order timeliness and shipment status. Dashboard totals are presented separately because the full underlying model is not available.
 
 [Global Supply Chain Performance & Optimization Analytics.pdf](./Global%20Supply%20Chain%20Performance%20%26%20Optimization%20Analytics.pdf) · [NexaDistrib.sql](./NexaDistrib.sql) · [Thumbnail dashboard.png](./Thumbnail%20dashboard.png) · [page 1.png](./page%201.png) · [page 2.png](./page%202.png) · [page 3.png](./page%203.png) · [page 4.png](./page%204.png)
 
@@ -30,7 +30,24 @@ The objective was not simply to report operational metrics, but to connect them 
 
 ---
 
-## Executive KPI Snapshot
+## Reconciled source-data checks
+
+| Check from the published CSVs | Result |
+|---|---:|
+| Sales-order records | 300 distinct IDs |
+| Delivered sales orders | 210 |
+| Delivered sales value after discount (quantity × unit price × (1 − discount/100)) | 642,948.73 |
+| Purchase orders | 150 |
+| Received purchase orders arriving on or before expected date | 79 of 100 (79.00%) |
+| Shipment records | 255 |
+| Delivered or delayed shipments with both arrival dates, on or before estimated arrival | 135 of 210 (64.29%) |
+| Product records | 50 |
+
+The original carrier query counts only `Delivered` statuses over **all** shipment rows (135/255 = 52.94%). Its denominator includes in-transit and returned records; the date-based check above explicitly excludes these categories. Their rates answer different questions. The stockout, warehouse and dashboard totals below cannot be reproduced from these partial extracts. Revenue rank uses gross order value in the original query, unlike the discount-adjusted monthly measure; align definitions before comparing.
+
+**Source files:** [Sales orders](Sales_Orders.csv) · [Purchase orders](Purchase_Orders.csv) · [Shipments](Shipments.csv) · [Products](Products.csv) · [Regions](Regions.csv).
+
+## Executive KPI Snapshot (dashboard-reported, separate scope)
 
 | Business KPI | Dashboard-Reported Value | Business Significance |
 |---|---:|---|
@@ -225,7 +242,7 @@ The reported percentage requires validation before being interpreted as a verifi
 
 ## 07 | Project Deliverables
 
-The repository contains the following supporting materials:
+The repository includes five CSV extracts listed above, the working SQL script and the following presentation materials. The SQL alternates between two database names and assumes missing tables already exist; inspect it in an isolated environment rather than attempting to run it unchanged.
 
 | Deliverable | File |
 |---|---|
